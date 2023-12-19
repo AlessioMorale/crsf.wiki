@@ -29,3 +29,15 @@ Example: Set ReceiverID to 20 (0x14) `c8 08 32 ee ea 10 05 14 crc`.
 | 0x70 / 112 | `CRSF_COMMAND_SUBCMD_GENERAL_CRSF_SPEED_PROPOSAL` | (CRSFv3) Proposed new CRSF port speed |
 | 0x71 / 113 | `CRSF_COMMAND_SUBCMD_GENERAL_CRSF_SPEED_RESPONSE` | (CRSFv3) response to the proposed CRSF port speed |
 
+#### CRSF_COMMAND_SUBCMD_GENERAL_CRSF_SPEED_PROPOSAL
+
+* uint8_t port id - ID of this request, used for response
+* uint32_t proposed baud rate (Big Endian)
+  * e.g. 416666bps sent as 0x00065B9A / 416666
+  * e.g. 5.25Mbps sent as 0x00501BD0 / 5250000
+
+#### CRSF_COMMAND_SUBCMD_GENERAL_CRSF_SPEED_RESPONSE
+
+* uint8_t port id - port ID sent in `CRSF_COMMAND_SUBCMD_GENERAL_CRSF_SPEED_PROPOSAL` command
+* uint8_t index - Index of baud rate from this system
+  * e.g. BetaFlight 9600bps = 1, or 2.47Mbps = 15
