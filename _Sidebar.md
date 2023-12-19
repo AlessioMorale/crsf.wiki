@@ -3,4 +3,5 @@
 * [[Message Format]]
 * [[CRSF Addresses]]
 * [[Packet Types]]
-
+* [[Config Protocol]]
+* [[Baud Negotiation]]
