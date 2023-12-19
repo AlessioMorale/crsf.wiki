@@ -3,7 +3,7 @@
 | 0x02 / 2 | | Y | `CRSF_FRAMETYPE_GPS` | GPS position, ground speed, heading, altitude, satellite count |
 | 0x07 / 7 | | | [[CRSF_FRAMETYPE_VARIO]] | Vertical speed |
 | 0x08 / 8 | | Y | `CRSF_FRAMETYPE_BATTERY_SENSOR` | Battery voltage, current, mAh, remaining percent |
-| 0x09 / 9 | | Y | `CRSF_FRAMETYPE_BARO_ALTITUDE` | Barometric altitude, vertical speed (optional) |
+| 0x09 / 9 | | Y | [[CRSF_FRAMETYPE_BARO_ALTITUDE]] | Barometric altitude, vertical speed (optional) |
 | 0x14 / 20 | | | [[CRSF_FRAMETYPE_LINK_STATISTICS]] | Signal information. Uplink/Downlink RSSI, SNR, Link Quality (LQ), RF mode, transmit power |
 | 0x16 / 22 | | | [[CRSF_FRAMETYPE_RC_CHANNELS_PACKED]] | Channels data (both handset to TX and RX to flight controller) |
 | 0x1E / 30 | | Y | `CRSF_FRAMETYPE_ATTITUDE` | Attitude: pitch, roll, yaw |
