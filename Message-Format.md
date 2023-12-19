@@ -29,6 +29,6 @@ CRC8 using poly 0xD5, includes all bytes from type (buffer[2]) to end of payload
 
 `[sync] [len] [type] [[ext dest] [ext src] [payload] [crc8-ba]] [crc8]`
 
-To support tunneling of packets through the CRSF protocol to remote endpoints, there is an extended packet format, which includes an extended dest and source as part of the payload (see [[CRSF Addressess]] for a list). In this case, the LEN field is actually PayloadLength+5, as the first two bytes are the extended dest and source, and an additional crc is included. The additional `crc8-ba` is CRC8 using poly 0xBA and includes all bytes from type (buffer[2]) to the end of payload.
+To support tunneling of packets through the CRSF protocol to remote endpoints, there is an extended packet format, which includes an extended dest and source as part of the payload (see [[CRSF Addresses]] for a list). In this case, the LEN field is actually PayloadLength+5, as the first two bytes are the extended dest and source, and an additional crc is included. The additional `crc8-ba` is CRC8 using poly 0xBA and includes all bytes from type (buffer[2]) to the end of payload.
 
 All packet types CRSF_FRAMETYPE 0x28 and higher use Extended Packet Format.
