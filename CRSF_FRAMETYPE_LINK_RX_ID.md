@@ -1,5 +1,7 @@
 Telemetry Item
 
+Receiver link information?
+
 * int8_t RSSI percent
 * uint8_t ??
 * uint8_t ??
