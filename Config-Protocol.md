@@ -3,7 +3,7 @@
 Sequence:
 
 * Host sends [[CRSF_FRAMETYPE_DEVICE_PING]] to discover connected devices, and determine the number of configurable values available.
-* All devices matching the Extended Destination field of the PING request respond with their `CRSF_FRAMETYPE_DEVICE_INFO` packets.
+* All devices matching the Extended Destination field of the PING request respond with their [[CRSF_FRAMETYPE_DEVICE_INFO]] packets.
 * For each parameter index
   * Host queries parameter index with [[CRSF_FRAMETYPE_PARAMETER_READ]], chunk 0
   * Device responds with [[CRSF_FRAMETYPE_PARAMETER_SETTINGS_ENTRY]] chunk
