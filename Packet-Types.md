@@ -27,18 +27,6 @@
 | 0x7D / 125 | Y | | [[CRSF_FRAMETYPE_DISPLAYPORT_CMD]] | MSP DisplayPort control command |
 | 0x80 / 128 | N? | | `CRSF_FRAMETYPE_ARDUPILOT_RESP` | Ardupilot output? | 
 
-### COMMAND realms
-
-| Realm (Hex / Decimal) | Enum | Description |
-|--|--|--|
-| 0x10 / 16 | `SUBCOMMAND_CRSF` | CRSF command realm |
-
-#### COMMAND CRSF subtypes
-
-| Subtype (Hex / Decimal) | Enum | Description |
-|--|--|--|
-| 0x05 / 5 | `COMMAND_MODEL_SELECT_ID` | Set current model / receiver ID |
-
 ### RADIO_ID subtypes
 
 | Subtype (Hex / Decimal) | Enum | Description |
