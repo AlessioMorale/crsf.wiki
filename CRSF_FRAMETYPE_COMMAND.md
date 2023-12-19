@@ -41,3 +41,4 @@ Example: Set ReceiverID to 20 (0x14) `c8 08 32 ee ea 10 05 14 crc`.
 * uint8_t port id - port ID sent in `CRSF_COMMAND_SUBCMD_GENERAL_CRSF_SPEED_PROPOSAL` command
 * uint8_t index - Index of baud rate from this system
   * e.g. BetaFlight 9600bps = 1, or 2.47Mbps = 15
+* uint8_t Bonus CRC - Additional CRC used to confirm validity of packet, CRC-8 poly 0xBA. Includes everything from packet length (inclusive) to `index` field.
