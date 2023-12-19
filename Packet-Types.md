@@ -7,6 +7,7 @@
 | 0x0B / 11 | | | [[CRSF_FRAMETYPE_HEARTBEAT]] | (CRSFv3) Heartbeat |
 | 0x14 / 20 | | | [[CRSF_FRAMETYPE_LINK_STATISTICS]] | Signal information. Uplink/Downlink RSSI, SNR, Link Quality (LQ), RF mode, transmit power |
 | 0x16 / 22 | | | [[CRSF_FRAMETYPE_RC_CHANNELS_PACKED]] | Channels data (both handset to TX and RX to flight controller) |
+| 0x17 / 23 | | | [[CRSF_FRAMETYPE_SUBSET_RC_CHANNELS_PACKED]] | (CRSFv3) Channels subset data |
 | 0x1C / 28 | | Y | [[CRSF_FRAMETYPE_LINK_RX_ID]] | Receiver RSSI percent, power? |
 | 0x1D / 29 | | Y | [[CRSF_FRAMETYPE_LINK_TX_ID]] | Transmitter RSSI percent, power, fps? |
 | 0x1E / 30 | | Y | [[CRSF_FRAMETYPE_ATTITUDE]] | Attitude: pitch, roll, yaw |
