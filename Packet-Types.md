@@ -4,6 +4,7 @@
 | 0x07 / 7 | | | [[CRSF_FRAMETYPE_VARIO]] | Vertical speed |
 | 0x08 / 8 | | Y | [[CRSF_FRAMETYPE_BATTERY_SENSOR]] | Battery voltage, current, mAh, remaining percent |
 | 0x09 / 9 | | Y | [[CRSF_FRAMETYPE_BARO_ALTITUDE]] | Barometric altitude, vertical speed (optional) |
+| 0x0B / 11 | | | `CRSF_FRAMETYPE_HEARTBEAT` | Heartbeat? |
 | 0x14 / 20 | | | [[CRSF_FRAMETYPE_LINK_STATISTICS]] | Signal information. Uplink/Downlink RSSI, SNR, Link Quality (LQ), RF mode, transmit power |
 | 0x16 / 22 | | | [[CRSF_FRAMETYPE_RC_CHANNELS_PACKED]] | Channels data (both handset to TX and RX to flight controller) |
 | 0x1C / 28 | | Y | [[CRSF_FRAMETYPE_LINK_RX_ID]] | Receiver RSSI percent, power? |
@@ -23,6 +24,7 @@
 | 0x7A / 122 | Y | | `CRSF_FRAMETYPE_MSP_REQ` | MSP parameter request / command |
 | 0x7B / 123 | Y | | `CRSF_FRAMETYPE_MSP_RESP` | MSP parameter response chunk |
 | 0x7C / 124 | Y | | `CRSF_FRAMETYPE_MSP_WRITE` | MSP parameter write |
+| 0x7D / 125 | Y | | [[CRSF_FRAMETYPE_DISPLAYPORT_CMD]] | MSP DisplayPort control command |
 | 0x80 / 128 | N? | | `CRSF_FRAMETYPE_ARDUPILOT_RESP` | Ardupilot output? | 
 
 ### COMMAND realms
