@@ -20,7 +20,7 @@ Commands are sent using extended `CRSF_FRAMETYPE_COMMAND` (0x32) type packets. T
 
 The ReceiverID is stored on the handset and passed to the transmitter module when a connection to it is established, which **must be** prior to the module establishing a connection to the receiver. This is done using an extended CRSF_FRAMETYPE_COMMAND (0x32) type packet with command realm RX (0x10) and command COMMAND_MODEL_SELECT_ID (0x05).
 
-Example: Set ReceiverID to 20 (0x14) `c8 08 32 ee ea 10 05 14 crc`.
+Example: Set ReceiverID to 20 (0x14) `c8 09 32 ee ea 10 05 14 crc-ba crc`.
 
 ### CRSF_COMMAND_SUBCMD_GENERAL
 
@@ -40,4 +40,3 @@ Example: Set ReceiverID to 20 (0x14) `c8 08 32 ee ea 10 05 14 crc`.
 
 * uint8_t port id - port ID sent in `CRSF_COMMAND_SUBCMD_GENERAL_CRSF_SPEED_PROPOSAL` command
 * uint8_t accept - 0 if the new baud rate is not acceptable, 1 if the baud rate is accepted and baud rate will change shortly
-* uint8_t Bonus CRC - Additional CRC used to confirm validity of packet, CRC-8 poly 0xBA. Includes everything from packet length (inclusive) to `index` field.
