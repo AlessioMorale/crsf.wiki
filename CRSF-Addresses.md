@@ -13,3 +13,4 @@
 | 0xEA / 234 | `CRSF_ADDRESS_RADIO_TRANSMITTER` | Handset (EdgeTX), not transmitter |
 | 0xEC / 236 | `CRSF_ADDRESS_CRSF_RECEIVER` | Receiver hardware (TBS Nano RX / RadioMaster RP1) |
 | 0xEE / 238 | `CRSF_ADDRESS_CRSF_TRANSMITTER` | Transmitter module, not handset |
+| 0xEF / 239 | `CRSF_ADDRESS_ELRS_LUA` | !!Non-Standard!! Source address used by ExpressLRS Lua |
