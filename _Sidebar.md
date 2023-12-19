@@ -4,4 +4,4 @@
 * [[CRSF Addresses]]
 * [[Packet Types]]
 * [[Config Protocol]]
-* [[Baud Negotiation]]
+* [[Receiver Baud Negotiation]]
