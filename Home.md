@@ -2,7 +2,7 @@
 
 * [[Physical Layer]] - Serial configuration and such
 * [[Message Format]]
-* Packet Types
+* [[Packet Types]]
   * Standard Packet Types
     * 0x16 - `CRSF_FRAMETYPE_RC_CHANNELS_PACKED` - Channels
   * Extended Packet Types
