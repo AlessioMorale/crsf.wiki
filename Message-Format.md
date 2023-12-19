@@ -1,7 +1,8 @@
 ## Packet Format
 All packets are in the CRSF format `[dest] [len] [type] [payload] [crc8]` with a maximum total size of 64 bytes.
+
 ### DEST
-Destination address or "sync" byte
+Destination address or "sync" byte. See [[CRSF Addresses]]
 * Going to the transmitter module, CRSF_ADDRESS_CRSF_TRANSMITTER (0xEE)
 * Going to the handset, CRSF_ADDRESS_RADIO_TRANSMITTER (0xEA)
 * Going to the flight controller, CRSF_ADDRESS_FLIGHT_CONTROLLER (0xC8)
@@ -11,7 +12,7 @@ Destination address or "sync" byte
 Length of bytes that follow, including type, payload, and CRC (PayloadLength+2). Overall packet length is PayloadLength+4 (dest, len, type, crc), or LEN+2 (dest, len).
 
 ### TYPE
-CRSF_FRAMETYPE. Examples:
+CRSF_FRAMETYPE. See [[Packet Types]] Examples:
 * CRSF_FRAMETYPE_LINK_STATISTICS = 0x14
 * CRSF_FRAMETYPE_RC_CHANNELS_PACKED = 0x16
 * CRSF_FRAMETYPE_DEVICE_PING = 0x28
