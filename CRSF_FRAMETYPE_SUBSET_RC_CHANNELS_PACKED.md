@@ -5,10 +5,10 @@ CRSFv3
 * uint8_t config byte
   * bits 0-4 (5 bits) First channel number appearing in this packet (0 = ch1)
   * bits 5-6 (2 bits) Channel resolution
-    * 0 - 10 bits/channel
-    * 1 - 11 bits/channel
-    * 2 - 12 bits/channel
-    * 3 - 13 bits/channel
+    * 0 (b00) - 10 bits/channel
+    * 1 (b01) - 11 bits/channel
+    * 2 (b10) - 12 bits/channel
+    * 3 (b11) - 13 bits/channel
   * bit 7 (1 bit) reserved configuration bit
 * data[] - channel data packed
 
