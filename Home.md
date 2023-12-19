@@ -1,6 +1,6 @@
 # CRSF Protocol Specifications
 
-* Physical Layer - Serial configuration and such
+* [[Physical Layer]] - Serial configuration and such
 * [[Message Format]]
 * Packet Types
   * Standard Packet Types
