@@ -11,7 +11,7 @@
 | 0x28 / 40 | Y | | [[CRSF_FRAMETYPE_DEVICE_PING]] | Sender requesting DEVICE_INFO from all destination devices |
 | 0x29 / 41 | Y | | [[CRSF_FRAMETYPE_DEVICE_INFO]] | Device name, firmware version, hardware version, serial number (PING response) | 
 | 0x2B / 43 | Y | | `CRSF_FRAMETYPE_PARAMETER_SETTINGS_ENTRY` | Configuration item data chunk |
-| 0x2C / 44 | Y | | `CRSF_FRAMETYPE_PARAMETER_READ` | Configuration item read request |
+| 0x2C / 44 | Y | | [[CRSF_FRAMETYPE_PARAMETER_READ]] | Configuration item read request |
 | 0x2D / 45 | Y | | `CRSF_FRAMETYPE_PARAMETER_WRITE` | Configuration item write request | 
 | 0x2E / 46 | Y | | `CRSF_FRAMETYPE_ELRS_STATUS` | !!Non Standard!! ExpressLRS good/bad packet count, status flags |
 | 0x32 / 50 | Y | | [[CRSF_FRAMETYPE_COMMAND]] | CRSF command execute | 
