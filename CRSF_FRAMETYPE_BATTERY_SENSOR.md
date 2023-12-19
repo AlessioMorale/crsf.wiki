@@ -1,5 +1,7 @@
 ### Battery Voltage and Current (0x08)
 
+Telemetry Item
+
 * int16_t voltage in dV (Big Endian)
   * e.g. 25.2V sent as 0x00FC / 252
   * e.g. 3.7V sent as 0x0025 / 37
