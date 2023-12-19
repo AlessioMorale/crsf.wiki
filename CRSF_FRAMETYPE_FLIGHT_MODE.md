@@ -2,5 +2,5 @@
 
 Telemetry Item
 
-* char[] Flight Mode - Not a null-terminated string in this case, the entire payload of the packet is the string. Max length 14 characters.
-  * e.g. ACRO sent as `41 43 52 4F`
+* string Flight Mode - Null-terminated string. Max length 14 characters including the null / 13 characters of string data.
+  * e.g. ACRO sent as `41 43 52 4F 00`
