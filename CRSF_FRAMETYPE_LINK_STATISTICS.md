@@ -2,7 +2,6 @@
 
 Packet sent to both the flight controller and handset with information about the RF link: RSSI, LQ, etc.
 
-```
  * uint8_t Uplink RSSI Ant. 1 ( dBm * -1 )
  * uint8_t Uplink RSSI Ant. 2 ( dBm * -1 )
  * uint8_t Uplink Package success rate / Link quality ( % )
@@ -13,6 +12,5 @@ Packet sent to both the flight controller and handset with information about the
  * uint8_t Downlink RSSI ( dBm * -1 )
  * uint8_t Downlink package success rate / Link quality ( % )
  * int8_t Downlink SNR ( dB )
-```
 
 Uplink is the connection from the ground to the UAV and downlink is UAV to ground. Fields which are not known (e.g. downlink SNR going from RX to FC) should be set to 0.
