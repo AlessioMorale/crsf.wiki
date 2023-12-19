@@ -2,6 +2,7 @@
 |--|--|--|
 | 0x00 / 0 | `CRSF_ADDRESS_BROADCAST` | Broadcast (all devices process packet) |
 | 0x10 / 16 | `CRSF_ADDRESS_USB` | ? |
+| 0x12 / 18 | `CRSF_ADDRESS_BLUETOOTH` | Bluetooth module |
 | 0x80 / 128 | `CRSF_ADDRESS_TBS_CORE_PNP_PRO` | ? |
 | 0x8A / 138 | `CRSF_ADDRESS_RESERVED1` | Reserved, for one |
 | 0xC0 / 192 | `CRSF_ADDRESS_CURRENT_SENSOR` | External current sensor |
