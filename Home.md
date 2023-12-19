@@ -4,6 +4,6 @@
 * [[Message Format]]
 * [[CRSF Addresses]] - Addresses used for SRC/DEST fields
 * [[Packet Types]]
-* [[Config Protocol]]
+* [[Config Protocol]] - How the Lua configuration script works
 * [[Receiver Baud Negotiation]]
 
