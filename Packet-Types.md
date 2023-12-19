@@ -26,10 +26,3 @@
 | 0x7C / 124 | Y | | `CRSF_FRAMETYPE_MSP_WRITE` | MSP parameter write |
 | 0x7D / 125 | Y | | [[CRSF_FRAMETYPE_DISPLAYPORT_CMD]] | (CRSFv3) MSP DisplayPort control command |
 | 0x80 / 128 | Y | | `CRSF_FRAMETYPE_ARDUPILOT_RESP` | Ardupilot output? | 
-
-### RADIO_ID subtypes
-
-| Subtype (Hex / Decimal) | Enum | Description |
-|--|--|--|
-| 0x10 / 16 | `CRSF_FRAMETYPE_OPENTX_SYNC` | Mixer sync information from TX to handset |
-
