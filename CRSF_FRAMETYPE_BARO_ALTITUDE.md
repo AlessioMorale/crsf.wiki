@@ -10,4 +10,4 @@ Telemetry Item
     * 10m sent as (10 | 0x8000) = 0x800A / 32768
 * int16_t vertical speed (optional) in cm/s (e.g. 1.5m/s sent as 150)
 
-
+Use this telemetry type for barometer-based variometers to include altitude and vertical speed in a single packet. GPS-based variometers should use the [[CRSF_FRAMETYPE_GPS]] and [[CRSF_FRAMETYPE_VARIO]] packets separately.
