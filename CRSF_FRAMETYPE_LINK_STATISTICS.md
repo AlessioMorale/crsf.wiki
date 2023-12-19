@@ -5,7 +5,7 @@ Packet sent to both the flight controller and handset with information about the
 * uint8_t Uplink RSSI Ant. 1 ( dBm * -1 )
 * uint8_t Uplink RSSI Ant. 2 ( dBm * -1 )
 * uint8_t Uplink Package success rate / Link quality ( % )
-  * Uplink LQ of 0 _may_ used to indicate a disconnected status
+  * Uplink LQ of 0 _may_ used to indicate a disconnected status to the handset
 * int8_t Uplink SNR ( dB, or dB*4 for TBS I believe )
 * uint8_t Diversity active antenna ( enum ant. 1 = 0, ant. 2 = 1 )
 * uint8_t RF Mode ( 500Hz, 250Hz etc, varies based on ELRS Band or TBS )
