@@ -7,7 +7,7 @@
 | 0x14 / 20 | | | [[CRSF_FRAMETYPE_LINK_STATISTICS]] | Signal information. Uplink/Downlink RSSI, SNR, Link Quality (LQ), RF mode, transmit power |
 | 0x16 / 22 | | | [[CRSF_FRAMETYPE_RC_CHANNELS_PACKED]] | Channels data (both handset to TX and RX to flight controller) |
 | 0x1E / 30 | | Y | `CRSF_FRAMETYPE_ATTITUDE` | Attitude: pitch, roll, yaw |
-| 0x21 / 33 | | Y | `CRSF_FRAMETYPE_FLIGHT_MODE` | Flight controller flight mode string |
+| 0x21 / 33 | | Y | [[CRSF_FRAMETYPE_FLIGHT_MODE]] | Flight controller flight mode string |
 | 0x28 / 40 | Y | | [[CRSF_FRAMETYPE_DEVICE_PING]] | Sender requesting DEVICE_INFO from all destination devices |
 | 0x29 / 41 | Y | | [[CRSF_FRAMETYPE_DEVICE_INFO]] | Device name, firmware version, hardware version, serial number (PING response) | 
 | 0x2B / 43 | Y | | [[CRSF_FRAMETYPE_PARAMETER_SETTINGS_ENTRY]] | Configuration item data chunk |
