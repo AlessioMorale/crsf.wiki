@@ -2,7 +2,8 @@
 
 Telemetry Item
 
-* int32_t latitude
+* int32_t latitude in degrees * 1e7
+  * e.g. 28.0805804 sent as 0x10BCC1AC / 280805804
 * int32_t longitude
 * int16_t ground speed in km/h * 10
   * e.g. 88 km/h sent as 0x0370 / 880
