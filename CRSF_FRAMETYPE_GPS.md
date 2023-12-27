@@ -7,7 +7,8 @@ Telemetry Item
 * int32_t longitude
 * int16_t ground speed in km/h * 10, big-endian
   * e.g. 88 km/h sent as 0x0370 / 880
-* int16_t ground course / GPS heading in centidegrees, big-endian
+  * e.g. 15m/s sent as 0x021C / 540
+* int16_t ground course / GPS heading in degrees * 100, big-endian
   * e.g. 90 degrees sent as 0x2328 / 9000
 * uint16_t GPS altitude in meters + 1000m, big-endian
   * e.g. 0m sent as 0x03E8 / 1000
