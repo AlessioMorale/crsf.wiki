@@ -11,3 +11,5 @@ Telemetry Item
 * int16_t vertical speed (optional) in cm/s (e.g. 1.5m/s sent as 150)
 
 Use this telemetry type for barometer-based variometers to include altitude and vertical speed in a single packet. GPS-based variometers should use the [[CRSF_FRAMETYPE_GPS]] and [[CRSF_FRAMETYPE_VARIO]] packets separately.
+
+Vertical speed is listed as optional. This means if the payload is only 2 bytes, it just contains the altitude. If the payload is 4 bytes, it also includes the vertical speed.
