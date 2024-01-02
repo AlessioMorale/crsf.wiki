@@ -10,3 +10,4 @@
 ### Examples
 
 * [[Python Parser]] - A simple python 3 CRSF parser
+* [Arduino Library](https://github.com/CapnBry/CRServoF/tree/main/lib/CrsfSerial) - Simple Arduino platform library
