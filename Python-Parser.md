@@ -73,10 +73,10 @@ def handleCrsfPacket(ptype, data):
         print(f"Flight Mode: {packet}")
     elif ptype == PacketsTypes.BATTERY_SENSOR:
         vbat = int.from_bytes(data[3:5], byteorder='big', signed=True) / 10.0
-        curr = int.from_bytes(data[5:7], byteorder='big', signed=True)
-        pct = data[7]
-        mah = data[8] << 16 | data[9] << 7 | data[10]
-        print(f"Battery: {vbat}V {curr}A {pct}% {mah}mAh")
+        curr = int.from_bytes(data[5:7], byteorder='big', signed=True) / 10.0
+        mah = data[7] << 16 | data[8] << 7 | data[9]
+        pct = data[10]
+        print(f"Battery: {vbat:0.2f}V {curr:0.1f}A {mah}mAh {pct}%")
     elif ptype == PacketsTypes.DEVICE_INFO:
         packet = ' '.join(map(hex, data))
         print(f"Device Info: {packet}")
