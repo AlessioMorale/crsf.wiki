@@ -83,4 +83,4 @@ ch08=992 ch09=992 ch10=992 ch11=992 ch12=992 ch13=992 ch14=992 ch15=992
 
 ### Notes
 
-* OpenTX/EdgeTX sends the channels packet starting with 0xEE instead of 0xC8, this has been incorrect since the first CRSF implementation and should be fixed.
+* OpenTX/EdgeTX sends the channels packet starting with 0xEE instead of 0xC8, this has been incorrect since the first CRSF implementation I believe.
