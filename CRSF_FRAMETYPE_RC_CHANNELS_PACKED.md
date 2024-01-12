@@ -26,6 +26,59 @@ struct __attribute__((packed)) crsf_channels_s
 
 The values are CRSF channel values (0-1984). CRSF 172 represents 988us, CRSF 992 represents 1500us, and CRSF 1811 represents 2012us. Example: All channels set to 1500us (992) `c8 18 16 e0 03 1f f8 c0 07 3e f0 81 0f 7c e0 03 1f f8 c0 07 3e f0 81 0f 7c ad`
 
+## Example Parsing Code
+
+```cpp
+//gcc 7.4.0
+
+#include  <stdio.h>
+#include <stdint.h>
+
+static void UnpackChannels(uint8_t *buf, uint32_t * const dest)
+{
+    uint8_t const * const payload = (uint8_t const * const)buf;
+    const unsigned numOfChannels = 16;
+    const unsigned srcBits = 11;
+    const unsigned dstBits = 32;
+    const unsigned inputChannelMask = (1 << srcBits) - 1;
+
+    // code from BetaFlight rx/crsf.cpp / bitpacker_unpack
+    uint8_t bitsMerged = 0;
+    uint32_t readValue = 0;
+    unsigned readByteIndex = 0;
+    for (uint8_t n = 0; n < numOfChannels; n++)
+    {
+        while (bitsMerged < srcBits)
+        {
+            uint8_t readByte = payload[readByteIndex++];
+            readValue |= ((uint32_t) readByte) << bitsMerged;
+            bitsMerged += 8;
+        }
+        //printf("rv=%x(%x) bm=%u\n", readValue, (readValue & inputChannelMask), bitsMerged);
+        dest[n] = (readValue & inputChannelMask);
+        readValue >>= srcBits;
+        bitsMerged -= srcBits;
+    }
+}
+
+int main(void)
+{
+    uint32_t dst[16];
+    uint8_t src[] = { 
+        0xe0, 0x3, 0x1f, 0xf8, 0xc0, 0x7, 0x3e, 0xf0, 0x81, 0xf, 0x7c, 0xe0, 0x3, 0x1f, 0xf8, 0xc0, 0x7, 0x3e, 0xf0, 0x81, 0xf, 0x7c, 0xad
+    };
+    UnpackChannels(src, dst);
+    for (unsigned ch=0; ch<16; ++ch)
+        printf("ch%02u=%u ", ch, dst[ch]);
+    printf("\n");
+    return 0;
+}
+```
+
+```
+ch00=992 ch01=992 ch02=992 ch03=992 ch04=992 ch05=992 ch06=992 ch07=992 ch08=992 ch09=992 ch10=992 ch11=992 ch12=992 ch13=992 ch14=992 ch15=992 
+```
+
 ### Notes
 
 * OpenTX/EdgeTX sends the channels packet starting with 0xEE instead of 0xC8, this has been incorrect since the first CRSF implementation and should be fixed.
