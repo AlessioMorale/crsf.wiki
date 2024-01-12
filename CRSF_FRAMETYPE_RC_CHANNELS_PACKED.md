@@ -34,9 +34,8 @@ The values are CRSF channel values (0-1984). CRSF 172 represents 988us, CRSF 992
 #include  <stdio.h>
 #include <stdint.h>
 
-static void UnpackChannels(uint8_t *buf, uint32_t * const dest)
+static void UnpackChannels(uint8_t const * const payload, uint32_t * const dest)
 {
-    uint8_t const * const payload = (uint8_t const * const)buf;
     const unsigned numOfChannels = 16;
     const unsigned srcBits = 11;
     const unsigned dstBits = 32;
