@@ -3,6 +3,8 @@ This simple python parser implements a loose CRSF implementation. Strict mode wo
 
 Note the default baud rate is arbitrarily chosen for testing. Use 420k/416666 for receivers, or 400k+ etc for transmitters. Half-duplex inverted (S.PORT / external module protocol) is not supported.
 
+Add the --tx option to also send CHANNELS_PACKED at 50Hz. The channel values will all be 1500us.
+
 ```py
 #!/usr/bin/env python3
 import serial
