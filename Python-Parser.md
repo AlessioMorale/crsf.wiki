@@ -10,10 +10,13 @@ import time
 import argparse
 from enum import IntEnum
 
+CRSF_SYNC = 0xC8
+
 class PacketsTypes(IntEnum):
     GPS = 0x02
     VARIO = 0x07
     BATTERY_SENSOR = 0x08
+    BARO_ALT = 0x09
     HEARTBEAT = 0x0B
     VIDEO_TRANSMITTER = 0x0F
     LINK_STATISTICS = 0x14
@@ -46,6 +49,40 @@ def crsf_validate_frame(frame) -> bool:
 def signed_byte(b):
     return b - 256 if b >= 128 else b
 
+def packCrsfToBytes(channels) -> bytes:
+    # channels is in CRSF format! (0-1984)
+    # Values are packed little-endianish such that bits BA987654321 -> 87654321, 00000BA9
+    # 11 bits per channel x 16 channels = 22 bytes
+    if len(channels) != 16:
+        raise ValueError('CRSF must have 16 channels')
+    result = bytearray()
+    destShift = 0
+    newVal = 0
+    for ch in channels:
+        # Put the low bits in any remaining dest capacity
+        newVal |= (ch << destShift) & 0xff
+        result.append(newVal)
+
+        # Shift the high bits down and place them into the next dest byte
+        srcBitsLeft = 11 - 8 + destShift
+        newVal = ch >> (11 - srcBitsLeft)
+        # When there's at least a full byte remaining, consume that as well
+        if srcBitsLeft >= 8:
+            result.append(newVal & 0xff)
+            newVal >>= 8
+            srcBitsLeft -= 8
+
+        # Next dest should be shifted up by the bits consumed
+        destShift = srcBitsLeft
+
+    return result
+
+def channelsCrsfToChannelsPacket(channels) -> bytes:
+    result = bytearray([CRSF_SYNC, 24, PacketsTypes.RC_CHANNELS_PACKED]) # 24 is packet length
+    result += packCrsfToBytes(channels)
+    result.append(crc8_data(result[2:]))
+    return result
+
 def handleCrsfPacket(ptype, data):
     if ptype == PacketsTypes.RADIO_ID and data[5] == 0x10:
         #print(f"OTX sync")
@@ -77,6 +114,8 @@ def handleCrsfPacket(ptype, data):
         mah = data[7] << 16 | data[8] << 7 | data[9]
         pct = data[10]
         print(f"Battery: {vbat:0.2f}V {curr:0.1f}A {mah}mAh {pct}%")
+    elif ptype == PacketsTypes.BARO_ALT:
+        print(f"BaroAlt: ")
     elif ptype == PacketsTypes.DEVICE_INFO:
         packet = ' '.join(map(hex, data))
         print(f"Device Info: {packet}")
@@ -101,6 +140,8 @@ def handleCrsfPacket(ptype, data):
 parser = argparse.ArgumentParser()
 parser.add_argument('-P', '--port', default='COM4', required=False)
 parser.add_argument('-b', '--baud', default=921600, required=False)
+parser.add_argument('-t', '--tx', required=False, default=False, action='store_true',
+                    help='Enable sending CHANNELS_PACKED every 20ms (all channels 1500us)')
 args = parser.parse_args()
 
 with serial.Serial(args.port, args.baud, timeout=2) as ser:
@@ -109,7 +150,10 @@ with serial.Serial(args.port, args.baud, timeout=2) as ser:
         if ser.in_waiting > 0:
             input.extend(ser.read(ser.in_waiting))
         else:
+            if args.tx:
+                ser.write(channelsCrsfToChannelsPacket([992 for ch in range(16)]))
             time.sleep(0.020)
+
         if len(input) > 2:
             # This simple parser works with malformed CRSF streams
             # it does not check the first byte for SYNC_BYTE, but
