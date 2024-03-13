@@ -3,7 +3,7 @@ All packets are in the CRSF format `[sync] [len] [type] [payload] [crc8]` with a
 
 ### SYNC
 
-All serial CRSF packets begin with the CRSF SYNC byte `0xC8`, with the exception of EdgeTX's channel/telemetry packets, which begins with `0xEE`. Due to this, for compatibility, new code should support either for the SYNC byte, but all transmitted packets **MUST** begin with `0xC8`. I2C CRSF packets begin with a [[CRSF address | CRSF Addresses]].
+All serial CRSF packets begin with the CRSF SYNC byte `0xC8`, with the exception of EdgeTX's channel/telemetry packets, which begin with `0xEE`. Due to this, for compatibility, new code should support either for the SYNC byte, but all transmitted packets **MUST** begin with `0xC8`. I2C CRSF packets begin with a [[CRSF address | CRSF Addresses]].
 
 ### LEN
 
