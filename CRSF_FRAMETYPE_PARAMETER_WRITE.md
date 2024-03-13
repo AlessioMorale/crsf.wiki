@@ -9,13 +9,14 @@ field type. The field indexes are not fixed, you can not simply set field 11 and
 Note that ExpressLRS's implementation of the CRSF Config protocol assumes the client will reload most same-level parameters to account for any changes to other items caused by a Write Parameter. This includes the parent folder item if this item is a child, as well as any other value types (e.g. SELECT, UINT8, INFO). Sub-FOLDER type and COMMAND type parameters, as well as any child parameters of this item are not refreshed.
 
 ```
-HOST: EE 06 2D EE EF 11 01 A5                         î.-îï..¥
-EE = dest
+HOST: C8 06 2D EE EF 11 01 A5                         î.-îï..¥
+C8 = sync
 06 = len
 2D = type
-EE EF = extended packet dest/src
+EE EF = extended packet dest/src (txmodule/elrslua)
 11 = config field index (this is the Bind field index for this TX)
 01 = value, step 1 since this field happens to be a COMMAND type
+(example has no extended CRC, but there should be one here theoretically?)
 A5 = CRC
 ```
 
