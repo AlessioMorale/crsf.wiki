@@ -73,14 +73,14 @@ For 0x0D COMMAND (execute command / status) type
   * string info / status
 
 ```
-TX: EA 21 2B EA EE                               к!+ко
+TX: C8 21 2B EA EE                               к!+ко
 03 00 00 09 42 54 20 54 65 6C 65 6D 65 74 72 79 ....BT Telemetry
 00 4F 66 66 3B 4F 6E 00 00 00 01 00 00          .Off;On......
 4C
-EA = dest
+C8 = sync
 21 = len
 2B = type
-EA EE = extended packet dest/src
+EA EE = extended packet dest/src (handset/txmodule)
 03 = config field index, parameter field 03
 00 = chunks remaining, 0 chunks remaining after this one
 00 = parent, this field is parented under folder (config index) 00
@@ -92,6 +92,7 @@ EA EE = extended packet dest/src
 01 = maximum allowed value = 1
 00 = default value = 0
 00 = units (null-terminated string)
+(example has no extended CRC, but there should be one here theoretically?)
 4C = CRC
 ```
 
