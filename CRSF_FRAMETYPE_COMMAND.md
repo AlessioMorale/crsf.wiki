@@ -16,6 +16,13 @@ Commands are sent using extended `CRSF_FRAMETYPE_COMMAND` (0x32) type packets. T
 | 0x01 / 1 | `CRSF_COMMAND_SUBCMD_RX_BIND` | Enter binding mode |
 | 0x05 / 5 | `COMMAND_MODEL_SELECT_ID` | Set Receiver / Model ID |
 
+#### CRSF_COMMAND_SUBCMD_RX_BIND
+
+Requests the target device enter bind mode / send a bind information / complete binding. This is the command sent by the Betaflight Configurator "Bind RX" button for UART CRSF receivers.
+
+* ExpressLRS - (>=3.4.0) A packet with extended destination `CRSF_ADDRESS_CRSF_RECEIVER` received by the receiver will put the receiver into binding mode. Destination of `CRSF_ADDRESS_CRSF_TRANSMITTER` received by the transmitter module will broadcast the binding phrase to complete binding.
+* TBS - ??
+
 #### COMMAND_MODEL_SELECT_ID
 
 The ReceiverID is stored on the handset and passed to the transmitter module when a connection to it is established, which **must be** prior to the module establishing a connection to the receiver. This is done using an extended CRSF_FRAMETYPE_COMMAND (0x32) type packet with command realm RX (0x10) and command COMMAND_MODEL_SELECT_ID (0x05).
