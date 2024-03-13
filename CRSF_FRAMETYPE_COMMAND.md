@@ -8,6 +8,8 @@ Commands are sent using extended `CRSF_FRAMETYPE_COMMAND` (0x32) type packets. T
 * uint8_t subcommand / cmd_payload[]
 * uint8_t crc8-ba
 
+Typically command realm is followed by the subcommand making the extended payload `[realm] [subcmd] [payload] [crc8-ba]`.
+
 ## Command Realms
 
 | Realm (Hex / Decimal) | Enum | Description |
