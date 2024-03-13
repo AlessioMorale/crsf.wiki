@@ -1,6 +1,6 @@
-### MSP Request
-
 Extended Packet
+
+### MSP Request
 
 MSP is the foundation of transferring arbitrary external data into and out of a CRSF system. `CRSF_FRAMETYPE_MSP_REQ` is the _request_ type packet, meaning the sender is requesting an MSP parameter and is expecting a `CRSF_FRAMETYPE_MSP_RESP` message of the same MSP parameter in return. Note that CRSF-encapsulated-MSP does not follow the same format as UART-based plain MSP (no `$M>...`).
 
