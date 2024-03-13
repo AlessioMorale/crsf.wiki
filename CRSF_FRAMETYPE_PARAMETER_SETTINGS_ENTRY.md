@@ -92,7 +92,6 @@ EA EE = extended packet dest/src (handset/txmodule)
 01 = maximum allowed value = 1
 00 = default value = 0
 00 = units (null-terminated string)
-(example has no extended CRC, but there should be one here theoretically?)
 4C = CRC
 ```
 
