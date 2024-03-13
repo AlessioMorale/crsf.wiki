@@ -22,7 +22,7 @@
 | 0x3A / 58 | Y | | [[CRSF_FRAMETYPE_RADIO_ID]] | Extended type used for OPENTX_SYNC | 
 | 0x78 / 120 | Y | | `CRSF_FRAMETYPE_KISS_REQ` | KISS request |
 | 0x79 / 121 | Y | | `CRSF_FRAMETYPE_KISS_RESP` | KISS response |
-| 0x7A / 122 | Y | | `CRSF_FRAMETYPE_MSP_REQ` | MSP parameter request / command |
+| 0x7A / 122 | Y | | `[[CRSF_FRAMETYPE_MSP_REQ]]` | MSP parameter request / command |
 | 0x7B / 123 | Y | | `CRSF_FRAMETYPE_MSP_RESP` | MSP parameter response chunk |
 | 0x7C / 124 | Y | | `CRSF_FRAMETYPE_MSP_WRITE` | MSP parameter write |
 | 0x7D / 125 | Y | | [[CRSF_FRAMETYPE_DISPLAYPORT_CMD]] | (CRSFv3) MSP DisplayPort control command |
