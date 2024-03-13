@@ -24,7 +24,6 @@ EA EE = extended packet dest/src (handset/txmodule)
 00 00 00 00 = software version, all 00 for ELRSv2, 00 MAJ MIN REV for ELRSv3
 13 = number of config parameters = 19
 00 = parameter protocol version
-(example has no extended CRC, but there should be one here theoretically?)
 CA = CRC
 ```
 
