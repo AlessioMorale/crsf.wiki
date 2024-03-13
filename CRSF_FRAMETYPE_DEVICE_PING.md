@@ -10,6 +10,5 @@ C8 = sync
 00 EA = extended packet
         00 = CRSF_ADDRESS_BROADCAST (extended destination)
         EA = CRSF_ADDRESS_RADIO_TRANSMITTER (extended source)
-(example has no extended CRC, but there should be one here theoretically?)
 54 = CRC
 ```
