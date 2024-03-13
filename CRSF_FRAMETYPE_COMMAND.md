@@ -1,12 +1,12 @@
 ## Command
 
-Commands are sent using extended `CRSF_FRAMETYPE_COMMAND` (0x32) type packets. The variable-length payload of these packets includes a single byte command type/id/realm, and any data needed for the command, followed by a second CRC. The additional `crc8-ba` is CRC8 using poly 0xBA and includes all bytes from type (buffer[2] = `CRSF_FRAMETYPE_COMMAND`), including the extended header, to the end of payload.
+Commands are sent using extended `CRSF_FRAMETYPE_COMMAND` (0x32) type packets. The variable-length payload `[realm] [cmd payload] [crc8-ba]` includes a single byte command type/id/realm, and any data needed for the command, followed by a second CRC. The additional `crc8-ba` is CRC8 using poly 0xBA and includes all bytes from type (buffer[2] = `CRSF_FRAMETYPE_COMMAND`), including the extended header, to the end of payload.
 
 #### Extended payload
 
 * uint8_t command_realm
-* uint8_t subcommand / payload[]
-* uint8_t crc-ba
+* uint8_t subcommand / cmd_payload[]
+* uint8_t crc8-ba
 
 ## Command Realms
 
