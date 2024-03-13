@@ -9,7 +9,7 @@ field type. The field indexes are not fixed, you can not simply set field 11 and
 Note that ExpressLRS's implementation of the CRSF Config protocol assumes the client will reload most same-level parameters to account for any changes to other items caused by a Write Parameter. This includes the parent folder item if this item is a child, as well as any other value types (e.g. SELECT, UINT8, INFO). Sub-FOLDER type and COMMAND type parameters, as well as any child parameters of this item are not refreshed.
 
 ```
-HOST: C8 06 2D EE EF 11 01 A5                         î.-îï..¥
+HOST: C8 06 2D EE EF 11 01 A5                         ..-îï..¥
 C8 = sync
 06 = len
 2D = type
@@ -22,7 +22,7 @@ A5 = CRC
 
 For the above command, the response is a parameter info (0x2B) update, indicating the value has changed to 02 with a string message "Binding..."
 ```
-TX: EA 1A 2B EA EE                               ê.+êî
+TX: C8 1A 2B EA EE                               ..+êî
 11 00 00 0D 42 69 6E 64 00 02 C8 42 69 6E 64 69 ....Bind..ÈBindi
 6E 67 2E 2E 2E 00                               ng....
 66
