@@ -35,7 +35,7 @@ Requests the target device enter bind mode / send a bind information / complete 
 
 The ReceiverID is stored on the handset and passed to the transmitter module when a connection to it is established, which **must be** prior to the module establishing a connection to the receiver. This is done using an extended CRSF_FRAMETYPE_COMMAND (0x32) type packet with command realm RX (0x10) and command COMMAND_MODEL_SELECT_ID (0x05).
 
-Example: Set ReceiverID to 20 (0x14) `c8 09 32 ee ea 10 05 14 crc-ba crc`.
+Example: Set ReceiverID to 54 (0x36) `c8 08 32 ee ea 10 05 36 26 a0`.
 
 ### CRSF_COMMAND_SUBCMD_GENERAL
 
