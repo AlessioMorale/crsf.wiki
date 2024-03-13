@@ -16,7 +16,6 @@ C8 = sync
 EE EF = extended packet dest/src (txmodule/elrslua)
 11 = config field index (this is the Bind field index for this TX)
 01 = value, step 1 since this field happens to be a COMMAND type
-(example has no extended CRC, but there should be one here theoretically?)
 A5 = CRC
 ```
 
