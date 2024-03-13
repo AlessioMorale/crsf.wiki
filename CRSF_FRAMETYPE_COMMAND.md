@@ -6,7 +6,7 @@ Commands are sent using extended `CRSF_FRAMETYPE_COMMAND` (0x32) type packets. T
 
 * uint8_t command_realm
 * uint8_t subcommand / cmd_payload[]
-* uint8_t crc8-ba. NOTE: Many existing implementations omit this field on some packets (e.g. EdgeTX's `COMMAND_MODEL_SELECT_ID`). Transitional parsers **MUST** allow command packets without this second CRC to pass as if they do and it was correct.
+* uint8_t crc8-ba. NOTE: Many existing implementations omit this field on some packets (e.g. EdgeTX's `COMMAND_MODEL_SELECT_ID`). Transitional parsers **MUST** allow command packets without this second CRC to pass as if they do and the CRC was correct.
 
 Typically command realm is followed by the subcommand making the extended payload `[realm] [subcmd] [payload] [crc8-ba]`.
 
